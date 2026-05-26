@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>證據驅動的自然課 | 教師探究與 PBL 教學設計站</title>
+  <meta name="description" content="依據 114 國小自然各版本架構，協助教師規劃批判思考、科學探究與 PBL 的互動式備課 dashboard。">
+  <style>
+    :root {
+      --ink: #153c43;
+      --ink-2: #48656a;
+      --sea: #167c80;
+      --sea-light: #d8f1ed;
+      --green: #398d63;
+      --yellow: #f4c553;
+      --coral: #ed8265;
+      --blue: #4f8eca;
+      --violet: #555081;
+      --paper: #fcfaf3;
+      --white: #fff;
+      --line: #dae7e1;
+      --shadow: 0 14px 38px rgba(18, 56, 61, .1);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 93% 2%, rgba(244,197,83,.22), transparent 22rem),
+        radial-gradient(circle at 0 20%, rgba(22,124,128,.12), transparent 26rem),
+        #f7f5ed;
+      color: var(--ink);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; color: inherit; }
+    a { color: var(--sea); }
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 4px solid var(--yellow);
+      outline-offset: 3px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .72rem clamp(1rem, 4vw, 3rem);
+      background: rgba(252,250,243,.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font-weight: 900;
+    }
+    .brand svg { width: 42px; height: 42px; }
+    .navlinks {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    .navlinks a, .small-btn {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: .45rem .85rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .small-btn { background: var(--sea); border-color: var(--sea); color: white; }
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 clamp(1rem, 4vw, 3rem) 3rem;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.02fr .98fr;
+      gap: clamp(1.2rem, 4vw, 3rem);
+      align-items: center;
+      padding: clamp(2rem, 5vw, 4rem) 0 2.4rem;
+    }
+    .eyebrow {
+      display: inline-flex;
+      gap: .45rem;
+      align-items: center;
+      padding: .3rem .75rem;
+      border-radius: 999px;
+      color: var(--sea);
+      background: var(--sea-light);
+      font-weight: bold;
+      font-size: .92rem;
+    }
+    h1 {
+      max-width: 620px;
+      margin: .8rem 0 .75rem;
+      font-size: clamp(2.35rem, 4.8vw, 4rem);
+      letter-spacing: -.045em;
+      line-height: 1.13;
+    }
+    h1 span { color: var(--sea); }
+    .lead {
+      max-width: 570px;
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 1.1rem;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.45rem; }
+    .action {
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      padding: .65rem 1.1rem;
+      border-radius: 15px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: transform .18s;
+    }
+    .action:hover { transform: translateY(-2px); }
+    .action.primary { color: var(--white); background: var(--sea); }
+    .action.secondary { color: var(--ink); background: var(--white); border: 2px solid var(--line); }
+    .hero-visual {
+      padding: .6rem;
+      background: white;
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+    }
+    .hero-visual svg { width: 100%; height: auto; display: block; }
+    .float-note {
+      animation: float 3s ease-in-out infinite alternate;
+      transform-origin: center;
+    }
+    @keyframes float { to { transform: translateY(-8px) rotate(-1deg); } }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: .8rem;
+      margin-bottom: 2rem;
+    }
+    .stat {
+      padding: 1rem;
+      border-radius: 17px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+    .stat strong { display: block; font-size: 1.65rem; color: var(--sea); line-height: 1.2; }
+    .stat span { color: var(--ink-2); font-size: .9rem; }
+    .panel {
+      scroll-margin-top: 80px;
+      margin: 1.3rem 0;
+      padding: clamp(1rem, 3vw, 1.7rem);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.92);
+      box-shadow: var(--shadow);
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+    }
+    .panel h2 { margin: 0; font-size: clamp(1.35rem, 2vw, 1.65rem); }
+    .panel-head p { margin: .2rem 0 0; color: var(--ink-2); }
+    .source-note {
+      padding: .38rem .7rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      background: #fff3cf;
+      color: #634d19;
+      font-size: .85rem;
+      font-weight: bold;
+    }
+
+    .designer {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 1rem;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .42rem;
+      margin-bottom: .8rem;
+    }
+    .filter, .case-btn, .mode {
+      border: 2px solid transparent;
+      border-radius: 12px;
+      background: #eff6f2;
+      padding: .43rem .68rem;
+    }
+    .filter.active, .mode.active {
+      color: white;
+      background: var(--sea);
+    }
+    .case-list { display: grid; gap: .55rem; }
+    .case-btn {
+      min-height: 80px;
+      width: 100%;
+      padding: .68rem;
+      text-align: left;
+      background: #f5faf7;
+      border-color: var(--line);
+    }
+    .case-btn b { display: block; }
+    .case-btn span { color: var(--ink-2); font-size: .86rem; }
+    .case-btn.selected {
+      border-color: var(--sea);
+      background: #e5f5f0;
+    }
+    .workspace {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .case-banner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 180px;
+      gap: .75rem;
+      min-height: 175px;
+      padding: 1.15rem 1.25rem;
+      background: linear-gradient(120deg, #e0f4ed, #fff1cb);
+    }
+    .case-banner h3 { margin: .15rem 0 .3rem; font-size: clamp(1.3rem, 2.2vw, 1.7rem); line-height: 1.3; }
+    .badge-line { display: flex; flex-wrap: wrap; gap: .38rem; }
+    .chip {
+      display: inline-flex;
+      padding: .2rem .55rem;
+      border-radius: 8px;
+      background: rgba(255,255,255,.8);
+      font-size: .85rem;
+      font-weight: bold;
+      color: var(--sea);
+    }
+    .question { margin: .6rem 0 0; font-weight: bold; }
+    #caseIcon { width: 170px; height: 145px; justify-self: end; }
+    .case-body { padding: 1.1rem 1.25rem 1.25rem; }
+    .mode-row {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      margin-bottom: .9rem;
+    }
+    .mode-row strong { margin-right: .25rem; }
+    .focus-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .7rem;
+      margin-bottom: 1rem;
+    }
+    .focus {
+      padding: .78rem;
+      border-radius: 13px;
+      background: #f5f8f5;
+    }
+    .focus b { display: block; font-size: .88rem; color: var(--sea); }
+    .focus p { margin: .22rem 0 0; font-size: .95rem; }
+    .version-map {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: .85rem;
+      font-size: .92rem;
+    }
+    .version-map th, .version-map td { padding: .48rem .45rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .version-map th { color: var(--ink-2); font-size: .85rem; }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: .7rem;
+      margin-top: .9rem;
+    }
+    .lesson-step {
+      min-height: 157px;
+      padding: .7rem;
+      border-radius: 15px;
+      background: #f4f8f5;
+      border-top: 5px solid var(--sea);
+    }
+    .lesson-step:nth-child(2) { border-color: var(--yellow); }
+    .lesson-step:nth-child(3) { border-color: var(--blue); }
+    .lesson-step:nth-child(4) { border-color: var(--coral); }
+    .lesson-step b { display: block; margin-bottom: .28rem; }
+    .lesson-step small { color: var(--ink-2); }
+    .lesson-step p { margin: .35rem 0 0; font-size: .9rem; }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .evidence-lab, .cer-card {
+      min-height: 335px;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fbfcfa;
+    }
+    h3 { margin: 0 0 .5rem; }
+    .claim-card {
+      padding: .7rem .8rem;
+      margin: .65rem 0;
+      background: #fff1da;
+      border-radius: 12px;
+      color: #61461d;
+    }
+    .check-row {
+      display: flex;
+      align-items: start;
+      gap: .5rem;
+      padding: .3rem 0;
+    }
+    .check-row input { width: 18px; height: 18px; margin-top: .27rem; accent-color: var(--sea); }
+    .meter-row { display: flex; align-items: center; gap: .65rem; margin-top: .75rem; }
+    .meter {
+      flex: 1;
+      height: 13px;
+      background: #e3ebe5;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .meter span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--coral), var(--yellow), var(--green));
+      transition: width .3s;
+    }
+    .feedback {
+      min-height: 48px;
+      margin-top: .7rem;
+      padding: .6rem .75rem;
+      border-radius: 11px;
+      background: #edf5f2;
+      color: var(--ink-2);
+      font-size: .92rem;
+    }
+    .cer-tabs { display: flex; gap: .4rem; margin: .55rem 0 .8rem; }
+    .cer-tab {
+      flex: 1;
+      border: 1px solid var(--line);
+      padding: .43rem .2rem;
+      border-radius: 9px;
+      background: white;
+      font-weight: bold;
+    }
+    .cer-tab.active { color: white; background: var(--violet); }
+    .prompt {
+      min-height: 100px;
+      padding: .7rem;
+      border-left: 5px solid var(--violet);
+      border-radius: 10px;
+      background: #f2f0fa;
+    }
+    .prompt strong { display: block; color: var(--violet); margin-bottom: .25rem; }
+    textarea {
+      width: 100%;
+      min-height: 72px;
+      margin-top: .7rem;
+      resize: vertical;
+      padding: .55rem;
+      border: 1px solid #ccdcd4;
+      border-radius: 9px;
+      background: white;
+    }
+
+    .pbl-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .65rem;
+    }
+    .canvas-tile {
+      min-height: 134px;
+      padding: .7rem;
+      border-radius: 13px;
+      background: #f6faf7;
+    }
+    .canvas-tile b { display: block; color: var(--sea); font-size: .9rem; }
+    .canvas-tile p { margin: .33rem 0 0; font-size: .9rem; }
+    .moves {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .7rem;
+    }
+    .move {
+      min-height: 128px;
+      padding: .8rem;
+      border-radius: 15px;
+      background: #f5faf7;
+    }
+    .move svg { width: 47px; height: 47px; display: block; margin-bottom: .35rem; }
+    .move b { color: var(--sea); }
+    .move p { font-size: .9rem; margin: .25rem 0 0; }
+
+    .footer-note {
+      margin-top: 1.5rem;
+      padding: 1.1rem;
+      border: 2px dashed #cbdcd4;
+      border-radius: 15px;
+      color: var(--ink-2);
+      font-size: .91rem;
+    }
+    body.presentation { font-size: 112%; }
+    body.presentation .panel { box-shadow: none; border: 2px solid #bfd6cd; }
+    body.presentation .timeline { grid-template-columns: 1fr 1fr; }
+    .print-only { display: none; }
+
+    @media (max-width: 970px) {
+      .hero, .designer, .tool-grid { grid-template-columns: minmax(0, 1fr); }
+      .hero-visual { order: -1; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .case-list { grid-template-columns: 1fr 1fr; }
+      .timeline { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 620px) {
+      .topbar { flex-wrap: wrap; }
+      .navlinks { width: 100%; justify-content: flex-end; }
+      .case-list, .focus-grid, .pbl-grid, .moves, .timeline { grid-template-columns: minmax(0, 1fr); }
+      .case-banner { grid-template-columns: minmax(0, 1fr); }
+      #caseIcon { width: 130px; height: 112px; justify-self: center; }
+      .panel-head { display: block; }
+      .source-note { display: inline-flex; margin-top: .55rem; }
+      .version-map { font-size: .84rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+    @media print {
+      .topbar, .hero-visual, .hero-actions, .filters, .case-list, .mode-row, .small-btn { display: none !important; }
+      body { background: white; font-size: 11pt; }
+      main { max-width: unset; padding: 0; }
+      .hero { display: block; padding: 0 0 1rem; }
+      .panel { box-shadow: none; border: 1px solid #aaa; break-inside: avoid; }
+      .designer, .tool-grid { display: block; }
+      .workspace, .evidence-lab, .cer-card { margin-bottom: .8rem; }
+      .print-only { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 46 46" aria-hidden="true">
+        <rect x="2" y="2" width="42" height="42" rx="13" fill="#d8f1ed"/>
+        <path d="M13 31V17h20v14" fill="#fff" stroke="#167c80" stroke-width="2.5"/>
+        <path d="M17 22h12M17 26h8" stroke="#f4c553" stroke-width="3"/>
+        <path d="M30 34 38 26" stroke="#398d63" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      教師探究設計站
+    </div>
+    <nav class="navlinks" aria-label="頁面功能">
+      <a href="index.html">學生版教材</a>
+      <button class="small-btn" id="presentationBtn" type="button" aria-pressed="false">投影模式</button>
+      <button class="small-btn" id="printBtn" type="button">列印方案</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <span class="eyebrow">114 國小自然版本架構 × 證據思考 × PBL</span>
+        <h1>把「真的嗎？」<br>設計成一堂<span>自然探究課</span></h1>
+        <p class="lead">給教師的備課 dashboard：選一個課綱中的生活問題，安排學生提出證據、檢查公平性、製作解決方案，練習不憑直覺下結論。</p>
+        <div class="hero-actions">
+          <a class="action primary" href="#planner">開始選案例 →</a>
+          <a class="action secondary" href="#moves">查看教師提問招式</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <svg viewBox="0 0 510 405" role="img" aria-label="教師帶領學生在教室比較實驗資料和製作專題方案">
+          <rect width="510" height="405" rx="28" fill="#dff3ee"/>
+          <path d="M0 345h510v60H0Z" fill="#edce94"/>
+          <rect x="56" y="48" width="247" height="178" rx="10" fill="#247070"/>
+          <path d="M79 185V86M79 185h186" stroke="#fff" stroke-width="3"/>
+          <path d="M105 166v-36h33v36M154 166v-72h34v72M204 166v-54h34v54" fill="#f4c553"/>
+          <path d="M88 76h150" stroke="#d8f1ed" stroke-width="7"/>
+          <g transform="translate(335 60)" class="float-note">
+            <path d="M0 0h124v79H28L13 95V79H0Z" fill="#fff"/>
+            <text x="17" y="31" fill="#153c43" font-size="13" font-weight="bold">證據夠嗎？</text>
+            <text x="17" y="54" fill="#398d63" font-size="12">如何比較？</text>
+          </g>
+          <g transform="translate(205 193)">
+            <circle cx="35" cy="39" r="28" fill="#e6b27c"/>
+            <path d="M8 38q20-52 55 0" fill="#153c43"/>
+            <path d="M3 144q4-70 32-70t34 70Z" fill="#167c80"/>
+            <path d="M9 93-38 72M62 96l45-30" stroke="#e6b27c" stroke-width="11" stroke-linecap="round"/>
+            <path d="M-38 71-48 50M105 66l4-23" stroke="#153c43" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(47 264)">
+            <circle cx="33" cy="24" r="22" fill="#f0bf91"/><path d="M10 23q17-38 45 0" fill="#153c43"/>
+            <path d="M7 96q4-54 27-54t30 54Z" fill="#4f8eca"/>
+          </g>
+          <g transform="translate(353 263)">
+            <circle cx="33" cy="24" r="22" fill="#f0bf91"/><path d="M10 23q18-38 46 0" fill="#153c43"/>
+            <path d="M7 96q4-54 27-54t30 54Z" fill="#ed8265"/>
+          </g>
+          <rect x="119" y="298" width="248" height="14" rx="4" fill="#ae7651"/>
+          <path d="M146 313v65M339 313v65" stroke="#906040" stroke-width="8"/>
+          <path d="M167 286h43v-29h-43ZM283 286h42v-47h-42Z" fill="#398d63"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="教材範圍">
+      <div class="stat"><strong>2</strong><span>附件涵蓋年段：中、高年級</span></div>
+      <div class="stat"><strong>4</strong><span>可切換探究／PBL 案例</span></div>
+      <div class="stat"><strong>3</strong><span>翰林、康軒、南一對照</span></div>
+      <div class="stat"><strong>CER</strong><span>主張、證據、推理鷹架</span></div>
+    </section>
+
+    <section class="panel" id="planner">
+      <div class="panel-head">
+        <div>
+          <h2>案例選擇與教學藍圖</h2>
+          <p>先選年段與生活問題，再切換探究課或 PBL 任務的設計路徑。</p>
+        </div>
+        <span class="source-note">依據附件第 1-2 頁整理</span>
+      </div>
+      <div class="designer">
+        <aside aria-label="案例清單">
+          <div class="filters" id="gradeFilters">
+            <button class="filter active" data-grade="all" type="button">全部</button>
+            <button class="filter" data-grade="middle" type="button">中年級</button>
+            <button class="filter" data-grade="upper" type="button">高年級</button>
+          </div>
+          <div class="case-list" id="caseList"></div>
+        </aside>
+        <article class="workspace" aria-live="polite">
+          <header class="case-banner">
+            <div>
+              <div class="badge-line">
+                <span class="chip" id="gradeBadge"></span>
+                <span class="chip" id="termBadge"></span>
+                <span class="chip" id="periodBadge"></span>
+              </div>
+              <h3 id="caseTitle"></h3>
+              <p class="question" id="drivingQuestion"></p>
+            </div>
+            <div id="caseIcon" aria-hidden="true"></div>
+          </header>
+          <div class="case-body">
+            <div class="mode-row" id="modeRow">
+              <strong>課程模式</strong>
+              <button class="mode active" data-mode="inquiry" type="button">科學探究</button>
+              <button class="mode" data-mode="pbl" type="button">PBL 專題</button>
+            </div>
+            <div class="focus-grid">
+              <div class="focus"><b>核心概念</b><p id="concept"></p></div>
+              <div class="focus"><b>可能迷思／過快結論</b><p id="misconception"></p></div>
+              <div class="focus"><b id="goalLabel">探究學習表現</b><p id="goal"></p></div>
+              <div class="focus"><b>需要留下的證據</b><p id="evidence"></p></div>
+            </div>
+            <strong>版本單元對照</strong>
+            <table class="version-map">
+              <thead><tr><th>版本</th><th>附件單元可對應處</th></tr></thead>
+              <tbody id="versionRows"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" id="flow">
+      <div class="panel-head">
+        <div>
+          <h2 id="flowTitle">探究課節次流程</h2>
+          <p id="flowIntro"></p>
+        </div>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <section class="panel" id="evidenceTool">
+      <div class="panel-head">
+        <div>
+          <h2>反智概念轉化：不只找答案，先檢查證據</h2>
+          <p>選定案例後，可用這兩項互動工具帶全班討論「我為什麼相信這個結論」。</p>
+        </div>
+      </div>
+      <div class="tool-grid">
+        <section class="evidence-lab" aria-labelledby="checkTitle">
+          <h3 id="checkTitle">證據品質檢查器</h3>
+          <div class="claim-card"><b>待檢查的說法：</b><span id="claim"></span></div>
+          <label class="check-row"><input class="e-check" type="checkbox"> 有可比較的組別或基準</label>
+          <label class="check-row"><input class="e-check" type="checkbox"> 只改變要研究的主要變因</label>
+          <label class="check-row"><input class="e-check" type="checkbox"> 有測量紀錄，不只靠印象</label>
+          <label class="check-row"><input class="e-check" type="checkbox"> 願意承認限制或再次驗證</label>
+          <div class="meter-row"><strong>可靠度</strong><div class="meter"><span id="meterFill"></span></div><span id="meterText">0/4</span></div>
+          <div class="feedback" id="meterFeedback">請勾選目前設計能做到的證據條件。</div>
+        </section>
+        <section class="cer-card" aria-labelledby="cerTitle">
+          <h3 id="cerTitle">CER 討論投影卡</h3>
+          <div class="cer-tabs" id="cerTabs">
+            <button class="cer-tab active" data-cer="claim" type="button">主張 C</button>
+            <button class="cer-tab" data-cer="evidence" type="button">證據 E</button>
+            <button class="cer-tab" data-cer="reasoning" type="button">推理 R</button>
+          </div>
+          <div class="prompt" id="cerPrompt"></div>
+          <label for="teacherNotes"><strong>教師備忘：</strong></label>
+          <textarea id="teacherNotes" placeholder="記下學生常見回答或下次要追問的問題（只保留在目前頁面，不會上傳）"></textarea>
+        </section>
+      </div>
+    </section>
+
+    <section class="panel" id="pblCanvas">
+      <div class="panel-head">
+        <div>
+          <h2>PBL 快速畫布</h2>
+          <p>即使採探究模式，也能使用公開成果與反思欄，讓證據走出實驗桌。</p>
+        </div>
+      </div>
+      <div class="pbl-grid" id="canvasTiles"></div>
+    </section>
+
+    <section class="panel" id="moves">
+      <div class="panel-head">
+        <div>
+          <h2>教師提問招式</h2>
+          <p>當學生說「我覺得就是這樣」時，將判斷慢下來、把證據放上桌。</p>
+        </div>
+      </div>
+      <div class="moves">
+        <article class="move">
+          <svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="22" cy="21" r="14" fill="none" stroke="#167c80" stroke-width="4"/><path d="M33 32 45 44" stroke="#167c80" stroke-width="5"/><path d="M15 21h15" stroke="#f4c553" stroke-width="4"/></svg>
+          <b>追問基準</b>
+          <p>「你說比較好，是和什麼相比？要量什麼才知道？」</p>
+        </article>
+        <article class="move">
+          <svg viewBox="0 0 50 50" aria-hidden="true"><path d="M7 39h36M12 39V25h10v14M27 39V12h10v27" fill="#4f8eca"/><path d="m10 10 8 5 9-8" fill="none" stroke="#ed8265" stroke-width="4"/></svg>
+          <b>揭露變因</b>
+          <p>「除了我們改的條件，還有哪些因素偷偷影響結果？」</p>
+        </article>
+        <article class="move">
+          <svg viewBox="0 0 50 50" aria-hidden="true"><path d="M25 5 31 18l14 2-10 10 3 14-13-7-13 7 3-14L5 20l14-2Z" fill="#f4c553"/></svg>
+          <b>允許修正</b>
+          <p>「資料和預測不同時，怎麼改寫結論會更負責任？」</p>
+        </article>
+      </div>
+      <div class="footer-note">
+        <strong>資料使用範圍：</strong>案例對照取自附件《114國小自然各版本架構0918.pdf》第 1 頁（中年級）及第 2 頁（高年級）。附件列的是單元架構，本頁提出的驅動問題、活動時數與成果形式為教師可調整的教學設計建議，不等於任一版本教科書原文。低年段未出現在附件自然課架構中，因此本版未自行增列。
+      </div>
+    </section>
+    <div class="print-only">列印時間：由瀏覽器產生。本頁為教師規劃摘要，請依班級進度、器材及學校安全規範調整。</div>
+  </main>
+
+  <script>
+    (() => {
+      const icons = {
+        plant: `<svg viewBox="0 0 170 145"><rect x="12" y="106" width="143" height="18" rx="9" fill="#c48a52"/><path d="M85 105V42" stroke="#398d63" stroke-width="7"/><path d="M85 69C39 68 40 32 40 32c40-6 49 16 45 37ZM85 57c5-43 48-47 48-47 5 41-23 49-48 47Z" fill="#51aa70"/><path d="M59 104h52l-7 32H67Z" fill="#ed8265"/><circle cx="27" cy="27" r="16" fill="#f4c553"/></svg>`,
+        water: `<svg viewBox="0 0 170 145"><path d="M23 42v68c0 22 48 22 48 0V68h28v42c0 22 48 22 48 0V42" fill="none" stroke="#167c80" stroke-width="8"/><path d="M26 82h41v29c0 17-41 17-41 0ZM103 82h41v29c0 17-41 17-41 0Z" fill="#68c5dd"/><path d="M72 69h25" stroke="#68c5dd" stroke-width="7"/><path d="M43 29c8-14 14-19 14-19s8 12 8 19a11 11 0 1 1-22 0Z" fill="#68c5dd"/></svg>`,
+        heat: `<svg viewBox="0 0 170 145"><rect x="35" y="87" width="101" height="38" rx="10" fill="#167c80"/><path d="M55 87V39h61v48" fill="#fff" stroke="#167c80" stroke-width="6"/><path d="M55 54h61" stroke="#ed8265" stroke-width="10"/><path d="M44 20c-13 15 7 18-6 34M84 8c-15 17 8 22-7 37M124 16c-14 16 7 20-7 37" fill="none" stroke="#f4c553" stroke-width="5" stroke-linecap="round"/></svg>`,
+        eco: `<svg viewBox="0 0 170 145"><circle cx="84" cy="69" r="55" fill="#68c5dd"/><path d="M35 51q26-29 47-15t26 3q34 17 23 44-34-9-40 16-27-5-30-27-30 5-26-21Z" fill="#51aa70"/><path d="M35 112q50 22 99 0" fill="none" stroke="#167c80" stroke-width="5"/><path d="M82 124V88M82 102q-25 1-27-20 25-4 27 20ZM82 96q5-25 28-24 0 23-28 24Z" fill="#398d63" stroke="#398d63" stroke-width="3"/></svg>`
+      };
+      const cases = [
+        {
+          id: "plant", grade: "middle", gradeLabel: "中年級 · 三年級", term: "三下", periods: "3-4 節",
+          short: "菜園生長偵探", title: "菜園生長偵探：神奇照顧法真的有效嗎？",
+          driving: "驅動問題：學校菜園想讓蔬菜健康生長，我們能用證據推薦一種照顧方式嗎？",
+          concept: "植物生長需要合適條件；以觀察紀錄比較照顧方式。",
+          misconception: "看到一株長得較好，就宣稱某種方法一定有效。",
+          inquiryGoal: "控制日照、澆水量或栽種介質，固定時間測量並比較。",
+          pblGoal: "以小組證據製作「校園菜園照顧建議牌」，向低年級說明理由。",
+          evidence: "植株高度／葉片數觀察表、照片、控制條件紀錄、CER 結論。",
+          claim: "「加了自製營養水，蔬菜一定長得比較好。」",
+          versions: [["翰林", "三下 一、快樂小農夫"], ["康軒", "三下 一、田園樂"], ["南一", "三下 一、種菜好好玩"]],
+          inquiry: [
+            ["引起動機", "10 分", "展示兩盆差異植物，學生寫下可能原因與要查的證據。"],
+            ["設計比較", "25 分", "決定只改一項照顧條件，建立測量表與公平檢核。"],
+            ["長期觀察", "每日 5 分", "定點拍照、量高度或數葉片，累積可比較資料。"],
+            ["論證分享", "30 分", "用 CER 回答建議與限制，討論是否需要重複。"]
+          ],
+          pbl: [
+            ["真實需求", "1 節", "校園菜園需要可行且不浪費水的照顧指引。"],
+            ["調查試驗", "1-2 週", "小組測試一種建議，留下照顧成本與植物紀錄。"],
+            ["製作原型", "1 節", "設計照顧牌、澆水提醒或導覽 QR 內容。"],
+            ["公開回饋", "1 節", "向同學或行政人員簡報，以質疑修訂建議。"]
+          ],
+          canvas: ["校園菜園照顧方式不一致，植物狀態差異大。", "植株測量表、照顧紀錄、資源用量與照片。", "可張貼的照顧指引牌與證據圖表。", "園藝志工、低年級學生或總務處。", "照顧方法是否可操作，且說明不超出資料。", "限制：天候與個體差異；下一輪可增加樣本。"],
+          cer: {
+            claim: ["主張 C", "根據觀察資料，我們建議菜園採用哪一種照顧方式？句子中不要寫「一定」。"],
+            evidence: ["證據 E", "挑出至少兩個可比較數值或照片紀錄，並說明兩組條件是否公平。"],
+            reasoning: ["推理 R", "為什麼這些資料能支持建議？還有哪些因素可能影響生長？"]
+          }
+        },
+        {
+          id: "water", grade: "middle", gradeLabel: "中年級 · 三至四年級", term: "三下／四下", periods: "3 節",
+          short: "節水引水工程", title: "節水引水工程：不用一直倒水，也能灌溉嗎？",
+          driving: "驅動問題：如何利用水的移動特性，設計一個照顧教室盆栽的引水裝置？",
+          concept: "毛細、虹吸或連通管現象可用觀察與裝置比較來理解。",
+          misconception: "只要水管彎一彎，水就能無限往上流或永遠流動。",
+          inquiryGoal: "改變水位高低、材料或管路配置，觀察水是否移動及速度。",
+          pblGoal: "設計盆栽短期自動補水原型，說明適用條件與失敗情況。",
+          evidence: "裝置示意圖、水位／時間紀錄、成功與失敗測試、改良說明。",
+          claim: "「這條棉線或水管放進水裡，就可以讓任何盆栽一直有水。」",
+          versions: [["翰林", "三下 二、千變萬化的水：毛細現象與水的應用"], ["康軒", "四下 二、水的移動：毛細、虹吸、連通管"], ["南一", "四下 三、水的移動：連通管、虹吸"]],
+          inquiry: [
+            ["預測畫圖", "10 分", "畫水位與管線，先預測水將往哪裡移動。"],
+            ["變因測試", "25 分", "比較容器高度或棉線材質，一次只更換一項。"],
+            ["資料可視化", "20 分", "記錄一定時間後水位或滴水量，整理比較表。"],
+            ["解釋限制", "20 分", "說明裝置何時有效，何時不會工作。"]
+          ],
+          pbl: [
+            ["使用情境", "20 分", "連假期間教室盆栽需要安全、低成本補水。"],
+            ["原型測試", "1 節", "以材料限制製作裝置，測量一段時間供水量。"],
+            ["失敗改良", "1 節", "測試不同水位與材料，記錄漏水或中斷原因。"],
+            ["產品提案", "25 分", "展示模型與使用說明，票選最有證據的設計。"]
+          ],
+          canvas: ["假日期間盆栽可能缺水，也不能造成教室積水。", "時間內水位下降量、土壤濕潤觀察、裝置穩定度。", "可重複測試的補水裝置與使用說明卡。", "班級植物管理員與導師。", "供水適量、安全、不誇大持續時間。", "限制：屬課堂比例原型，實際盆栽仍需長期測試。"],
+          cer: {
+            claim: ["主張 C", "哪一種裝置設計較適合短期補水？要說明條件，例如容器位置。"],
+            evidence: ["證據 E", "列出不同設計在固定時間的水量變化，加入一次失敗測試。"],
+            reasoning: ["推理 R", "用水移動現象解釋結果，指出為何裝置不可能無限供水。"]
+          }
+        },
+        {
+          id: "heat", grade: "upper", gradeLabel: "高年級 · 五至六年級", term: "五下／六上", periods: "4 節",
+          short: "午餐保溫挑戰", title: "午餐保溫挑戰：哪一種包覆最有效？",
+          driving: "驅動問題：班級戶外活動時，如何用測試資料設計安全的保溫容器？",
+          concept: "熱會傳播；不同材質與結構影響散熱，需用溫度資料比較。",
+          misconception: "摸起來溫暖的材料，就一定是最佳保溫材料。",
+          inquiryGoal: "控制液體初溫、容量與測量時間，測試包覆材料造成的降溫差異。",
+          pblGoal: "以溫度曲線、安全與材料可得性，提出午餐保溫袋原型。",
+          evidence: "時間－溫度資料、折線圖、材料與結構紀錄、安全規範。",
+          claim: "「厚的材料看起來最暖，所以一定最保溫。」",
+          versions: [["翰林", "六上 一、熱的影響與傳播：保溫與散熱"], ["康軒", "五下 四、熱的作用與傳播：如何保溫與散熱"], ["南一", "六上 二、熱對物質的影響：保溫與散熱"]],
+          inquiry: [
+            ["直覺挑戰", "15 分", "觸摸與觀察不同材料，先排序並寫理由。"],
+            ["公平測試", "1 節", "用相同杯子、液量、初溫與時間測量降溫。"],
+            ["圖表判讀", "1 節", "繪製溫度曲線，找保溫證據與異常點。"],
+            ["限制結論", "20 分", "區分實驗模型和食物安全的實際需求。"]
+          ],
+          pbl: [
+            ["任務發布", "20 分", "為戶外學習設計可攜、可重複使用的保溫袋。"],
+            ["性能測試", "1 節", "比較材料或夾層結構，以降溫量作評分指標。"],
+            ["成本安全", "25 分", "加入防燙、清潔與材料成本的選擇理由。"],
+            ["設計展評", "1 節", "發表原型與資料圖，接受其他組反證提問。"]
+          ],
+          canvas: ["戶外活動時餐點溫度下降，需要安全且減廢的攜帶設計。", "固定時間溫度下降量、重量、重複使用性與安全檢核。", "保溫袋模型、測試圖表與設計理由海報。", "戶外教育帶隊老師與同學。", "保溫表現良好且可安全使用、資料透明。", "限制：課堂使用溫水模型，不推論食品保存時效。"],
+          cer: {
+            claim: ["主張 C", "你推薦的包覆結構是什麼？用「在本次條件下」限定主張。"],
+            evidence: ["證據 E", "以同時點溫度或降溫量比較，指出是否有重複測量。"],
+            reasoning: ["推理 R", "連結熱傳播與材料結構，並說明安全使用限制。"]
+          }
+        },
+        {
+          id: "eco", grade: "upper", gradeLabel: "高年級 · 六年級", term: "六下", periods: "5-6 節",
+          short: "校園生態決策", title: "校園生態決策：角落花圃該怎麼改造？",
+          driving: "驅動問題：校園想改造一塊角落，我們如何提出兼顧使用與生物多樣性的建議？",
+          concept: "環境中生物互相影響；人類選擇需根據調查與永續觀點。",
+          misconception: "看到一次沒有動物出現，就說這個角落沒有生態價值。",
+          inquiryGoal: "以多次定點觀察比較不同微棲地的生物與非生物條件。",
+          pblGoal: "蒐集校園需求與生態資料，提出可被質詢的改造方案。",
+          evidence: "物種觀察紀錄、光照／地表特徵、使用者訪談、方案取捨表。",
+          claim: "「這塊角落看起來雜亂，清空鋪面對大家最好。」",
+          versions: [["翰林", "六下 三、寰宇永續護地球"], ["康軒", "六下 三、地球的生態：維護生物多樣性"], ["南一", "六下 三、我們只有一個地球：打造永續家園"]],
+          inquiry: [
+            ["盤點主張", "15 分", "列出不同使用者對角落的說法，分辨偏好與可觀察資料。"],
+            ["定點調查", "2 節", "於不同時段觀察生物、遮蔭與地表，建立紀錄規則。"],
+            ["證據比較", "1 節", "比較區位資料，討論一次觀察的限制。"],
+            ["建議論證", "1 節", "用 CER 提出低干擾改善方式與後續監測。"]
+          ],
+          pbl: [
+            ["問題共感", "1 節", "訪談使用需求，蒐集校園角落照片與初始主張。"],
+            ["生態盤查", "2 節", "小組以同一記錄方式調查，標示未知或不確定。"],
+            ["方案取捨", "1 節", "比較遮蔭、透水、棲地與安全需求，設計改造圖。"],
+            ["公民提案", "1-2 節", "向班級或校方發表，依回饋修訂方案與監測表。"]
+          ],
+          canvas: ["角落使用與生態保留需求可能衝突，需做有根據的決策。", "多時段生物紀錄、環境特徵、使用者需求與方案取捨。", "配置圖、資料看板與後續監測承諾。", "同學、校務人員與生活在校園的生物。", "可行、安全，且決策能回應調查證據。", "限制：短期觀察不能完整代表全年生態變化。"],
+          cer: {
+            claim: ["主張 C", "角落應保留或改造哪些元素？請說出服務的對象與限制。"],
+            evidence: ["證據 E", "選用多時段調查、環境資料與需求訪談，不只挑支持己見的項目。"],
+            reasoning: ["推理 R", "說明資料如何支持永續取捨，並提出之後如何監測修正。"]
+          }
+        }
+      ];
+      const state = { caseId: "plant", grade: "all", mode: "inquiry", cer: "claim" };
+      const $ = id => document.getElementById(id);
+      const selectedCase = () => cases.find(item => item.id === state.caseId);
+
+      function renderCaseList() {
+        const visible = cases.filter(item => state.grade === "all" || item.grade === state.grade);
+        $("caseList").innerHTML = visible.map(item => `
+          <button class="case-btn ${item.id === state.caseId ? "selected" : ""}" type="button" data-case="${item.id}">
+            <b>${item.short}</b><span>${item.gradeLabel} · ${item.term}</span>
+          </button>`).join("");
+      }
+      function renderTimeline(item) {
+        const steps = item[state.mode];
+        $("flowTitle").textContent = state.mode === "inquiry" ? "探究課節次流程" : "PBL 專題節次流程";
+        $("flowIntro").textContent = state.mode === "inquiry"
+          ? "流程遵循「提出問題 → 公平比較 → 分析資料 → 限制結論」。"
+          : "流程遵循「真實問題 → 試驗取證 → 製作方案 → 公開修訂」。";
+        $("timeline").innerHTML = steps.map(step => `
+          <article class="lesson-step"><b>${step[0]}</b><small>${step[1]}</small><p>${step[2]}</p></article>`).join("");
+      }
+      function renderCanvas(item) {
+        const titles = ["真實問題", "關鍵證據", "成果作品", "真實受眾", "成功規準", "反思與限制"];
+        $("canvasTiles").innerHTML = item.canvas.map((text, i) => `
+          <article class="canvas-tile"><b>${titles[i]}</b><p>${text}</p></article>`).join("");
+      }
+      function renderCer(item) {
+        const prompt = item.cer[state.cer];
+        $("cerPrompt").innerHTML = `<strong>${prompt[0]}</strong>${prompt[1]}`;
+        document.querySelectorAll(".cer-tab").forEach(btn => btn.classList.toggle("active", btn.dataset.cer === state.cer));
+      }
+      function resetMeter() {
+        document.querySelectorAll(".e-check").forEach(box => { box.checked = false; });
+        $("meterFill").style.width = "0%";
+        $("meterText").textContent = "0/4";
+        $("meterFeedback").textContent = "請勾選目前設計能做到的證據條件。";
+      }
+      function renderCase() {
+        const item = selectedCase();
+        $("gradeBadge").textContent = item.gradeLabel;
+        $("termBadge").textContent = item.term;
+        $("periodBadge").textContent = item.periods;
+        $("caseTitle").textContent = item.title;
+        $("drivingQuestion").textContent = item.driving;
+        $("caseIcon").innerHTML = icons[item.id];
+        $("concept").textContent = item.concept;
+        $("misconception").textContent = item.misconception;
+        $("goalLabel").textContent = state.mode === "inquiry" ? "探究學習表現" : "PBL 學習成果";
+        $("goal").textContent = state.mode === "inquiry" ? item.inquiryGoal : item.pblGoal;
+        $("evidence").textContent = item.evidence;
+        $("claim").textContent = item.claim;
+        $("versionRows").innerHTML = item.versions.map(row => `<tr><td>${row[0]}</td><td>${row[1]}</td></tr>`).join("");
+        renderTimeline(item);
+        renderCanvas(item);
+        renderCer(item);
+        resetMeter();
+      }
+
+      $("gradeFilters").addEventListener("click", event => {
+        const btn = event.target.closest(".filter");
+        if (!btn) return;
+        state.grade = btn.dataset.grade;
+        document.querySelectorAll(".filter").forEach(item => item.classList.toggle("active", item === btn));
+        const visible = cases.filter(item => state.grade === "all" || item.grade === state.grade);
+        if (!visible.some(item => item.id === state.caseId)) state.caseId = visible[0].id;
+        renderCaseList();
+        renderCase();
+      });
+      $("caseList").addEventListener("click", event => {
+        const btn = event.target.closest(".case-btn");
+        if (!btn) return;
+        state.caseId = btn.dataset.case;
+        state.cer = "claim";
+        renderCaseList();
+        renderCase();
+      });
+      $("modeRow").addEventListener("click", event => {
+        const btn = event.target.closest(".mode");
+        if (!btn) return;
+        state.mode = btn.dataset.mode;
+        document.querySelectorAll(".mode").forEach(item => item.classList.toggle("active", item === btn));
+        renderCase();
+      });
+      document.querySelector(".evidence-lab").addEventListener("change", event => {
+        if (!event.target.classList.contains("e-check")) return;
+        const count = [...document.querySelectorAll(".e-check")].filter(box => box.checked).length;
+        $("meterFill").style.width = `${count * 25}%`;
+        $("meterText").textContent = `${count}/4`;
+        const feedback = [
+          "還只是說法；先找可比較、可記錄的方法。",
+          "已有一項基礎，但還不能排除其他解釋。",
+          "初步可討論，繼續確認變因與測量紀錄。",
+          "證據較有力，結論仍應說明限制。",
+          "很完整：可以邀請學生用新資料挑戰或修正主張。"
+        ];
+        $("meterFeedback").textContent = feedback[count];
+      });
+      $("cerTabs").addEventListener("click", event => {
+        const btn = event.target.closest(".cer-tab");
+        if (!btn) return;
+        state.cer = btn.dataset.cer;
+        renderCer(selectedCase());
+      });
+      $("presentationBtn").addEventListener("click", event => {
+        const enabled = document.body.classList.toggle("presentation");
+        event.currentTarget.textContent = enabled ? "一般模式" : "投影模式";
+        event.currentTarget.setAttribute("aria-pressed", String(enabled));
+      });
+      $("printBtn").addEventListener("click", () => window.print());
+
+      renderCaseList();
+      renderCase();
+    })();
+  </script>
+</body>
+</html>

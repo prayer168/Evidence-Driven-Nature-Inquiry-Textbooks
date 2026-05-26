@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>真相發芽了！植物偵探的證據島 | 自然探究繪本 Dashboard</title>
+  <meta name="description" content="從一則神奇飲料傳言開始，練習公平實驗、閱讀資料與批判性思考的學生互動教材。">
+  <style>
+    :root {
+      --ink: #193c45;
+      --ink-soft: #48676b;
+      --paper: #fffaf0;
+      --sand: #fff0cc;
+      --sun: #ffd56b;
+      --leaf: #41a36c;
+      --leaf-dark: #237455;
+      --sky: #dff5ef;
+      --river: #73c9da;
+      --berry: #ed766b;
+      --plum: #4b416c;
+      --white: #ffffff;
+      --shadow: 0 12px 34px rgba(25, 60, 69, .12);
+      --radius: 26px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255,213,107,.5), transparent 19rem),
+        linear-gradient(180deg, #e9fbf5 0%, #fffaf0 32%, #fff7e7 100%);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      line-height: 1.65;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 4px solid #f3a52f;
+      outline-offset: 3px;
+    }
+    a { color: var(--leaf-dark); }
+    p { margin: .4rem 0 1rem; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      padding: .7rem clamp(1rem, 4vw, 3.5rem);
+      background: rgba(255, 250, 240, .9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(25,60,69,.08);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .logo svg { width: 38px; height: 38px; }
+    .journey {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+      width: min(360px, 44vw);
+      color: var(--ink-soft);
+      font-size: .9rem;
+      font-weight: bold;
+    }
+    .progress {
+      height: 12px;
+      flex: 1;
+      overflow: hidden;
+      border-radius: 99px;
+      background: #d7ebe5;
+    }
+    .progress span {
+      display: block;
+      height: 100%;
+      width: 8%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--leaf), var(--sun));
+      transition: width .45s ease;
+    }
+    .mode-btn {
+      min-height: 44px;
+      padding: .4rem .8rem;
+      border: 2px solid #d4e7dd;
+      border-radius: 99px;
+      background: var(--white);
+      color: var(--ink);
+    }
+    .mode-actions { display: flex; gap: .45rem; }
+    .mode-actions a { display: inline-flex; align-items: center; text-decoration: none; font-weight: bold; }
+
+    main { padding: 0 clamp(1rem, 4vw, 3.5rem) 3rem; }
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.02fr .98fr;
+      gap: clamp(1rem, 3vw, 2.7rem);
+      min-height: calc(100vh - 70px);
+      align-items: center;
+      padding: clamp(2rem, 5vw, 4rem) 0;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .32rem .8rem;
+      border-radius: 30px;
+      background: #e0f4eb;
+      color: var(--leaf-dark);
+      font-size: .92rem;
+      font-weight: bold;
+    }
+    h1 {
+      font-size: clamp(2.55rem, 5.5vw, 4.7rem);
+      line-height: 1.13;
+      margin: .8rem 0 1rem;
+      letter-spacing: -.04em;
+    }
+    h1 span {
+      display: inline-block;
+      color: var(--leaf-dark);
+      position: relative;
+    }
+    h1 span::after {
+      content: "";
+      position: absolute;
+      left: -.1em;
+      bottom: .05em;
+      width: 105%;
+      height: .25em;
+      z-index: -1;
+      border-radius: 90%;
+      background: var(--sun);
+    }
+    .intro {
+      max-width: 500px;
+      font-size: 1.14rem;
+      color: var(--ink-soft);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .8rem;
+      margin-top: 1.6rem;
+    }
+    .primary, .secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .45rem;
+      min-height: 52px;
+      padding: .65rem 1.2rem;
+      border-radius: 16px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: transform .18s, box-shadow .18s;
+    }
+    .primary:hover, .secondary:hover { transform: translateY(-2px); }
+    .primary {
+      border: 0;
+      background: var(--leaf-dark);
+      box-shadow: 0 7px 16px rgba(35,116,85,.25);
+      color: var(--white);
+    }
+    .secondary {
+      border: 2px solid #c4e3d5;
+      color: var(--ink);
+      background: var(--white);
+    }
+
+    .hero-art {
+      position: relative;
+      border-radius: 40px;
+      padding: 1rem;
+      box-shadow: var(--shadow);
+      background: rgba(255,255,255,.62);
+      overflow: hidden;
+    }
+    .hero-art svg { display: block; width: 100%; height: auto; }
+    .float-claim {
+      position: absolute;
+      top: clamp(18px, 6vw, 38px);
+      right: clamp(14px, 3vw, 30px);
+      width: min(225px, 45%);
+      padding: .7rem .9rem;
+      border-radius: 18px 18px 3px 18px;
+      background: var(--white);
+      box-shadow: 0 8px 18px rgba(25,60,69,.13);
+      font-size: clamp(.82rem, 1.5vw, 1rem);
+      font-weight: bold;
+      animation: drift 3s ease-in-out infinite;
+    }
+    @keyframes drift { 50% { transform: translateY(-7px); } }
+    .leaf-sway { transform-origin: bottom center; animation: sway 2.8s ease-in-out infinite alternate; }
+    @keyframes sway { to { transform: rotate(4deg); } }
+
+    .story-ribbon {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin: 0 auto 3rem;
+    }
+    .chapter {
+      position: relative;
+      min-height: 160px;
+      padding: 1rem;
+      background: var(--white);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+    .chapter svg { width: 55px; height: 55px; float: right; margin-left: .5rem; }
+    .chapter b { display: block; color: var(--leaf-dark); font-size: .85rem; }
+    .chapter h2 { margin: .2rem 0 .3rem; font-size: 1.14rem; line-height: 1.35; }
+    .chapter p { font-size: .91rem; margin: 0; color: var(--ink-soft); }
+
+    .panel {
+      scroll-margin-top: 86px;
+      margin: 2rem auto;
+      padding: clamp(1.1rem, 3vw, 2.3rem);
+      background: rgba(255,255,255,.85);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .panel-head {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 1.3rem;
+    }
+    .station {
+      display: grid;
+      place-content: center;
+      flex-shrink: 0;
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: var(--sky);
+      font-weight: 900;
+      color: var(--leaf-dark);
+    }
+    h2 { margin: 0; font-size: clamp(1.35rem, 2.5vw, 1.8rem); line-height: 1.3; }
+    .panel-head p { margin: .3rem 0 0; color: var(--ink-soft); }
+    .mission-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+    .scene {
+      border-radius: 22px;
+      overflow: hidden;
+      background: #fff2d5;
+    }
+    .scene svg { width: 100%; display: block; }
+    .thought-cards {
+      display: grid;
+      gap: .7rem;
+    }
+    .thought {
+      position: relative;
+      width: 100%;
+      min-height: 64px;
+      padding: .72rem 1rem;
+      border: 2px solid #dbeae5;
+      border-radius: 15px;
+      text-align: left;
+      background: var(--white);
+      color: var(--ink);
+    }
+    .thought:hover { border-color: #7bbd99; }
+    .thought.selected {
+      border-color: var(--leaf);
+      background: #eef9f1;
+    }
+    .tag {
+      display: inline-block;
+      margin-right: .45rem;
+      padding: .12rem .45rem;
+      border-radius: 6px;
+      color: var(--white);
+      background: var(--berry);
+      font-size: .8rem;
+      font-weight: bold;
+    }
+    .thought.selected .tag { background: var(--leaf-dark); }
+    .feedback {
+      min-height: 56px;
+      margin-top: .9rem;
+      padding: .72rem 1rem;
+      border-radius: 13px;
+      background: #fff3cf;
+      color: #614b1d;
+    }
+    .feedback.good { background: #dff5e7; color: #18523b; }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 1.3rem;
+    }
+    .controls {
+      padding: 1.1rem;
+      border-radius: 18px;
+      background: #f1faf5;
+    }
+    .controls label { display: block; margin-bottom: .85rem; font-weight: bold; }
+    .slider-line {
+      display: flex;
+      justify-content: space-between;
+      color: var(--ink-soft);
+      font-size: .9rem;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--leaf-dark); }
+    .checks label {
+      display: flex;
+      gap: .55rem;
+      align-items: flex-start;
+      padding: .28rem 0;
+      font-weight: normal;
+    }
+    .checks input { margin-top: .32rem; width: 18px; height: 18px; accent-color: var(--leaf-dark); }
+    .run {
+      width: 100%;
+      margin-top: .6rem;
+      border: 0;
+    }
+    .garden {
+      min-height: 330px;
+      padding: 1rem;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 85% 18%, #ffe18a 0 36px, transparent 37px),
+        linear-gradient(#dff6f1 0 64%, #f0d19d 64%);
+    }
+    .plant-row {
+      display: flex;
+      align-items: end;
+      justify-content: space-evenly;
+      gap: .35rem;
+      height: 207px;
+      margin-top: .35rem;
+    }
+    .plant { display: grid; justify-items: center; width: 56px; }
+    .plant svg { overflow: visible; width: 52px; height: var(--height, 110px); }
+    .group-labels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-top: .45rem;
+      font-size: .9rem;
+      font-weight: bold;
+      text-align: center;
+    }
+    .strength {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-top: .75rem;
+      padding: .65rem .8rem;
+      border-radius: 14px;
+      background: var(--white);
+    }
+    .meter {
+      flex: 1;
+      height: 14px;
+      border-radius: 99px;
+      background: #e6ede6;
+      overflow: hidden;
+    }
+    .meter span {
+      display: block;
+      height: 100%;
+      width: 12%;
+      transition: width .4s;
+      background: linear-gradient(90deg, var(--berry), var(--sun), var(--leaf));
+    }
+
+    .data-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+    .chart-box {
+      padding: 1rem;
+      border-radius: 18px;
+      background: #f4fbf7;
+    }
+    .bar-chart {
+      height: 220px;
+      display: flex;
+      align-items: end;
+      justify-content: center;
+      gap: clamp(1rem, 4vw, 2.8rem);
+      padding: 1rem 1rem 0;
+      border-bottom: 3px solid #8ca59a;
+    }
+    .bar {
+      position: relative;
+      display: grid;
+      align-items: end;
+      width: clamp(65px, 21%, 102px);
+      height: var(--bar);
+      padding-bottom: .4rem;
+      border-radius: 13px 13px 0 0;
+      background: #67b982;
+      color: var(--white);
+      font-weight: bold;
+      text-align: center;
+      transition: height .5s;
+    }
+    .bar.blue { background: #61aee0; }
+    .bar small {
+      position: absolute;
+      bottom: -2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      color: var(--ink);
+      font-weight: normal;
+    }
+    .chart-note { margin: 2.4rem 0 .2rem; color: var(--ink-soft); font-size: .92rem; }
+    .conclusions { display: grid; gap: .7rem; }
+    .answer {
+      padding: .72rem .9rem;
+      border: 2px solid #e2eae4;
+      border-radius: 14px;
+      background: white;
+      text-align: left;
+    }
+    .answer.correct { background: #e1f6e8; border-color: var(--leaf); }
+    .answer.wrong { background: #fff0df; border-color: #e8ac60; }
+
+    .sort-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .sort-card {
+      padding: 1rem;
+      min-height: 177px;
+      border-radius: 18px;
+      background: var(--white);
+      border: 2px dashed #cddfd8;
+    }
+    .sort-card svg { display: block; width: 55px; height: 55px; margin-bottom: .55rem; }
+    .sort-card b { display: block; }
+    .sort-options {
+      display: flex;
+      gap: .35rem;
+      margin-top: .75rem;
+    }
+    .sort-options button {
+      flex: 1;
+      padding: .3rem .2rem;
+      border: 1px solid #c8dfd5;
+      border-radius: 8px;
+      background: #f2faf6;
+      font-size: .87rem;
+    }
+    .sort-card.yes { border-color: var(--leaf); background: #edfaef; }
+    .sort-card.no { border-color: var(--berry); background: #fff3f0; }
+
+    .finish-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 1.2rem;
+      align-items: center;
+    }
+    .quiz {
+      padding: 1.2rem;
+      border-radius: 20px;
+      background: #fff7df;
+    }
+    .quiz label {
+      display: flex;
+      gap: .55rem;
+      margin: .65rem 0;
+      padding: .55rem;
+      border-radius: 10px;
+      background: white;
+    }
+    .quiz input { margin-top: .3rem; }
+    .badge {
+      padding: 1.2rem;
+      border-radius: 24px;
+      text-align: center;
+      background: #e8f7ef;
+    }
+    .badge svg { width: min(190px, 80%); height: auto; }
+    .badge h3 { margin: .6rem 0 .2rem; }
+    .locked { opacity: .48; filter: grayscale(.8); }
+    .badge-note { color: var(--ink-soft); font-size: .93rem; }
+
+    .toolbox {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .8rem;
+      margin-top: 1.1rem;
+    }
+    .tool {
+      padding: .85rem;
+      border-radius: 15px;
+      background: #f5faf6;
+    }
+    .tool b { color: var(--leaf-dark); }
+    footer {
+      max-width: 1180px;
+      margin: 2rem auto 0;
+      padding: 1.5rem clamp(1rem, 4vw, 3.5rem);
+      border-top: 1px solid #dfebe2;
+      color: var(--ink-soft);
+      font-size: .9rem;
+    }
+    .teacher-note {
+      border: 2px dashed #d7e6df;
+      background: #fffdf8;
+    }
+    body.projector {
+      font-size: 112%;
+    }
+    body.projector .topbar { background: #fffaf0; }
+    body.projector .panel, body.projector .chapter { box-shadow: none; border: 2px solid #b7d4c7; }
+
+    @media (max-width: 860px) {
+      .journey { display: none; }
+      .hero, .mission-grid, .lab-grid, .data-grid, .finish-grid { grid-template-columns: minmax(0, 1fr); }
+      .hero { min-height: unset; padding-bottom: 2rem; }
+      .hero-art { order: -1; }
+      .story-ribbon { grid-template-columns: 1fr 1fr; }
+      .sort-grid, .toolbox { grid-template-columns: 1fr; }
+      .controls, .garden { min-width: 0; }
+    }
+    @media (max-width: 520px) {
+      h1 { font-size: 2.35rem; }
+      .story-ribbon { grid-template-columns: 1fr; }
+      .panel-head { align-items: start; }
+      .garden { padding: .65rem; }
+      .plant { width: 44px; }
+      .plant svg { width: 42px; }
+      .garden { min-height: 308px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">
+      <svg viewBox="0 0 48 48" role="img" aria-label="發芽圖示">
+        <circle cx="24" cy="24" r="22" fill="#dff5ef"/>
+        <path d="M24 36V20" stroke="#237455" stroke-width="3" stroke-linecap="round"/>
+        <path d="M24 25c-11 0-12-9-12-9 10-2 14 3 12 9Z" fill="#41a36c"/>
+        <path d="M24 21c1-10 12-10 12-10 1 10-6 12-12 10Z" fill="#73bd73"/>
+      </svg>
+      證據島探險
+    </div>
+    <div class="journey" aria-label="探險完成進度">
+      <span>任務進度</span>
+      <div class="progress"><span id="progressFill"></span></div>
+      <span id="progressText">0/5</span>
+    </div>
+    <div class="mode-actions">
+      <a class="mode-btn" href="teacher.html">教師版</a>
+      <button class="mode-btn" id="projectorBtn" type="button" aria-pressed="false">投影大字版</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <span class="eyebrow">自然探究繪本 Dashboard · 批判思考任務</span>
+        <h1 id="title">真相，<span>發芽了！</span></h1>
+        <p class="intro">豆苗村流傳著一則消息：「藍色活力飲料會讓植物長得更高！」跟著芽芽和放大鏡博士，別急著相信，也別急著否定。我們用實驗和證據來回答。</p>
+        <div class="hero-actions">
+          <a class="primary" href="#station1">開始探險 →</a>
+          <a class="secondary" href="#why">先看思考法</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="float-claim">聽說澆藍色飲料，豆苗一天就會衝上天空！</div>
+        <svg viewBox="0 0 560 500" role="img" aria-label="豆苗村中，學生拿著放大鏡觀察兩盆植物">
+          <defs>
+            <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#bcefe8"/><stop offset="1" stop-color="#ecfaf2"/></linearGradient>
+            <linearGradient id="soil" x2="0" y2="1"><stop stop-color="#bf8758"/><stop offset="1" stop-color="#926044"/></linearGradient>
+          </defs>
+          <rect width="560" height="500" rx="32" fill="url(#sky)"/>
+          <circle cx="82" cy="82" r="45" fill="#ffd56b"/>
+          <path d="M0 330Q130 276 252 326T560 307V500H0Z" fill="#a9dc8b"/>
+          <path d="M0 390Q160 348 275 391T560 364V500H0Z" fill="#64af71"/>
+          <path d="M196 500c34-93 99-118 172-124 47-4 83 12 112 35v89Z" fill="#ffe7b3"/>
+          <g class="leaf-sway">
+            <path d="M116 352V221" stroke="#287851" stroke-width="8" stroke-linecap="round"/>
+            <path d="M116 269c-65 7-64-48-64-48 50-13 67 15 64 48Z" fill="#41a36c"/>
+            <path d="M116 244c4-62 69-66 69-66 6 51-30 68-69 66Z" fill="#5abf72"/>
+            <path d="M116 308c43-40 74-9 74-9-21 39-54 33-74 9Z" fill="#3a9760"/>
+            <path d="M68 351h94l-13 52H81Z" fill="#e87958"/>
+          </g>
+          <g transform="translate(350 211)">
+            <circle cx="0" cy="44" r="34" fill="#f2bc8b"/>
+            <path d="M-34 44c2-56 67-56 68 0-16-19-49-22-68 0Z" fill="#193c45"/>
+            <path d="M-26 99Q0 71 27 99l15 89h-86Z" fill="#f5b854"/>
+            <path d="M-31 112-77 154" stroke="#f2bc8b" stroke-width="14" stroke-linecap="round"/>
+            <circle cx="-89" cy="166" r="27" fill="none" stroke="#193c45" stroke-width="8"/>
+            <path d="M-68 145-51 128" stroke="#193c45" stroke-width="8" stroke-linecap="round"/>
+            <path d="M-26 188-43 246M26 188 43 246" stroke="#344e62" stroke-width="13" stroke-linecap="round"/>
+            <path d="M-52 247h27M34 247h28" stroke="#193c45" stroke-width="13" stroke-linecap="round"/>
+            <circle cx="-12" cy="48" r="4" fill="#193c45"/><circle cx="12" cy="48" r="4" fill="#193c45"/>
+            <path d="M-8 62q9 7 17 0" fill="none" stroke="#193c45" stroke-width="3"/>
+          </g>
+          <g transform="translate(238 350)">
+            <path d="M0 30h62l-9 40H10Z" fill="#4eabe0"/>
+            <path d="M31 30V-24" stroke="#287851" stroke-width="5"/>
+            <path d="M31-3C4-9 6-34 6-34c22-2 28 13 25 31ZM31-13c5-30 32-30 32-30 3 27-15 32-32 30Z" fill="#48a66b"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="story-ribbon" id="why" aria-label="故事地圖">
+      <article class="chapter">
+        <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M12 18h33v32H12z" fill="#ffd56b"/><path d="M20 10h32v31H20z" fill="#fff" stroke="#193c45" stroke-width="3"/><path d="M25 18h21M25 25h16M25 32h19" stroke="#41a36c" stroke-width="3"/></svg>
+        <b>第 1 頁</b><h2>傳言來了</h2>
+        <p>一句吸引人的說法，還不等於答案。</p>
+      </article>
+      <article class="chapter">
+        <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="25" cy="24" r="15" fill="#dff5ef" stroke="#237455" stroke-width="4"/><path d="M36 36 52 52" stroke="#237455" stroke-width="6"/><path d="M19 26h13M25 20v13" stroke="#41a36c" stroke-width="3"/></svg>
+        <b>第 2 頁</b><h2>提出問題</h2>
+        <p>是真的嗎？如何測量？什麼要保持相同？</p>
+      </article>
+      <article class="chapter">
+        <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M13 52h36M19 52V33h10v19M34 52V14h10v38" fill="#73c9da" stroke="#193c45" stroke-width="3"/><path d="M14 13h17" stroke="#ed766b" stroke-width="4"/></svg>
+        <b>第 3 頁</b><h2>讀懂資料</h2>
+        <p>資料不必支持傳言；它會幫助我們修正想法。</p>
+      </article>
+      <article class="chapter">
+        <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 7 37 21l16 2-12 11 3 17-14-8-14 8 3-17L7 23l16-2Z" fill="#ffd56b" stroke="#237455" stroke-width="3"/></svg>
+        <b>第 4 頁</b><h2>成為證據偵探</h2>
+        <p>勇敢說：「我會根據新證據改變結論。」</p>
+      </article>
+    </section>
+
+    <section class="panel" id="station1">
+      <div class="panel-head">
+        <div class="station">01</div>
+        <div>
+          <h2>哪一句最接近科學證據？</h2>
+          <p>點選一則村民消息，看看它能不能直接支持「藍色飲料有效」。</p>
+        </div>
+      </div>
+      <div class="mission-grid">
+        <div class="scene">
+          <svg viewBox="0 0 300 290" role="img" aria-label="三位村民在公告板前討論植物">
+            <rect width="300" height="290" fill="#ffefca"/>
+            <path d="M0 235Q98 205 300 226V290H0Z" fill="#98ce83"/>
+            <path d="M103 35h118v126H103z" fill="#bf8758"/>
+            <path d="M111 43h102v92H111z" fill="#fffaf0"/>
+            <path d="M125 63h72M125 78h57M125 94h67" stroke="#41a36c" stroke-width="5"/>
+            <g fill="#f2bc8b" stroke="#193c45" stroke-width="3">
+              <circle cx="50" cy="181" r="22"/><circle cx="151" cy="189" r="22"/><circle cx="253" cy="179" r="22"/>
+            </g>
+            <path d="M23 260v-51q27-27 54 0v51M123 260v-43q28-27 56 0v43M224 260v-53q29-29 57 0v53" fill="#73c9da"/>
+            <path d="M33 176q17-33 35 0M134 184q18-32 36 0M235 174q18-35 38 0" fill="#193c45"/>
+          </svg>
+        </div>
+        <div>
+          <div class="thought-cards" id="thoughtCards">
+            <button class="thought" data-kind="guess"><span class="tag">阿光</span>我家的那一盆昨天喝過藍水，今天看起來比較高！</button>
+            <button class="thought" data-kind="emotion"><span class="tag">小芽</span>瓶子畫著超級巨樹，我覺得一定有效，好期待！</button>
+            <button class="thought" data-kind="evidence"><span class="tag">研研</span>我們可以用多盆同種豆苗，只有飲用液不同，再測量高度。</button>
+          </div>
+          <div class="feedback" id="thoughtFeedback" aria-live="polite">一句話很吸引人，但請先尋找能比較、能測量、能重複的方法。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="station2">
+      <div class="panel-head">
+        <div class="station">02</div>
+        <div>
+          <h2>種出一個公平的實驗</h2>
+          <p>調整豆苗數量，勾選公平條件，再按「開始觀察」。</p>
+        </div>
+      </div>
+      <div class="lab-grid">
+        <form class="controls" id="labForm">
+          <label for="sampleRange">每組豆苗數量：<strong id="sampleValue">3</strong> 盆</label>
+          <input id="sampleRange" type="range" min="1" max="6" value="3">
+          <div class="slider-line"><span>1 盆</span><span>6 盆</span></div>
+          <p><strong>公平比較清單</strong></p>
+          <div class="checks">
+            <label><input type="checkbox" id="sameLight"> 兩組接受相同日照</label>
+            <label><input type="checkbox" id="sameSeed"> 使用同一種豆苗種子</label>
+            <label><input type="checkbox" id="measure"> 每天同時間量高度</label>
+          </div>
+          <button class="primary run" type="submit">開始觀察 7 天</button>
+        </form>
+        <div class="garden" aria-label="植物實驗結果區">
+          <div class="plant-row" id="plants"></div>
+          <div class="group-labels"><span>清水組</span><span>藍色飲料組</span></div>
+          <div class="strength">
+            <strong>證據力</strong>
+            <div class="meter" aria-hidden="true"><span id="strengthFill"></span></div>
+            <span id="strengthText">待設計</span>
+          </div>
+          <div class="feedback" id="labFeedback" aria-live="polite">提醒：只改變一個條件，才能比較出飲料可能造成的影響。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="station3">
+      <div class="panel-head">
+        <div class="station">03</div>
+        <div>
+          <h2>資料說了什麼？</h2>
+          <p>以下是公平實驗中兩組豆苗第 7 天的平均高度，請選擇最負責任的結論。</p>
+        </div>
+      </div>
+      <div class="data-grid">
+        <div class="chart-box">
+          <div class="bar-chart" role="img" aria-label="清水組平均 12.4 公分，藍色飲料組平均 12.1 公分">
+            <div class="bar" style="--bar: 174px">12.4<small>清水組</small></div>
+            <div class="bar blue" style="--bar: 170px">12.1<small>藍色飲料組</small></div>
+          </div>
+          <p class="chart-note">單位：公分。兩組各 6 盆；種子、光照、液體量與測量時間相同。</p>
+        </div>
+        <div>
+          <h3>你的結論是……</h3>
+          <div class="conclusions" id="conclusions">
+            <button class="answer" data-answer="wrong">藍色飲料讓豆苗變高，因為廣告是這樣說的。</button>
+            <button class="answer" data-answer="correct">這次資料沒有顯示藍色飲料使豆苗更高；可以再重複實驗確認。</button>
+            <button class="answer" data-answer="wrong">清水永遠比任何飲料好，之後不用再測試。</button>
+          </div>
+          <div class="feedback" id="dataFeedback" aria-live="polite">提示：結論只能說到資料支持的範圍，不誇大，也不急著下永久判斷。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="station4">
+      <div class="panel-head">
+        <div class="station">04</div>
+        <div>
+          <h2>把想法放進正確的籃子</h2>
+          <p>每張卡片請選：它是「感覺」、「證據」或「可查證問題」？</p>
+        </div>
+      </div>
+      <div class="sort-grid" id="sortGrid">
+        <article class="sort-card" data-right="感覺">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 53S7 39 7 21C7 8 25 4 30 17 35 4 53 8 53 21c0 18-23 32-23 32Z" fill="#ed766b"/></svg>
+          <b>「藍色看起來很有活力，所以一定有效。」</b>
+          <div class="sort-options"><button>感覺</button><button>證據</button><button>問題</button></div>
+        </article>
+        <article class="sort-card" data-right="證據">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M10 50h42" stroke="#193c45" stroke-width="4"/><path d="M16 50V29h11v21M33 50V15h12v35" fill="#41a36c"/></svg>
+          <b>「相同條件下，兩組第 7 天平均高度很接近。」</b>
+          <div class="sort-options"><button>感覺</button><button>證據</button><button>問題</button></div>
+        </article>
+        <article class="sort-card" data-right="問題">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25" fill="#ffd56b"/><text x="30" y="43" font-size="38" text-anchor="middle" fill="#193c45">?</text></svg>
+          <b>「換成陽光較少的地方，結果也會一樣嗎？」</b>
+          <div class="sort-options"><button>感覺</button><button>證據</button><button>問題</button></div>
+        </article>
+      </div>
+      <div class="feedback" id="sortFeedback" aria-live="polite">科學家可以有感覺，也需要把感覺變成能查證的問題。</div>
+    </section>
+
+    <section class="panel" id="finish">
+      <div class="panel-head">
+        <div class="station">★</div>
+        <div>
+          <h2>最後一頁：我會怎麼想？</h2>
+          <p>完成出口小挑戰，領取你的「證據偵探」徽章。</p>
+        </div>
+      </div>
+      <div class="finish-grid">
+        <form class="quiz" id="exitQuiz">
+          <strong>網路有人說：「這種肥料 100% 使花開得更多！」第一步最好做什麼？</strong>
+          <label><input type="radio" name="exit" value="a"> 立刻轉傳，讓大家都知道。</label>
+          <label><input type="radio" name="exit" value="b"> 找出它的測試方法與資料，思考能否公平比較。</label>
+          <label><input type="radio" name="exit" value="c"> 只因為它像廣告，所以一律說是假話。</label>
+          <button class="primary" type="submit">送出我的答案</button>
+          <div class="feedback" id="exitFeedback" aria-live="polite">完成前面任務後，試著做出你的判斷。</div>
+        </form>
+        <aside class="badge locked" id="badge">
+          <svg viewBox="0 0 180 190" role="img" aria-label="證據偵探徽章">
+            <path d="M53 107 35 180l55-27 55 27-18-73" fill="#41a36c"/>
+            <circle cx="90" cy="75" r="67" fill="#ffd56b" stroke="#237455" stroke-width="7"/>
+            <circle cx="75" cy="65" r="22" fill="none" stroke="#193c45" stroke-width="6"/>
+            <path d="M91 81 113 103" stroke="#193c45" stroke-width="7" stroke-linecap="round"/>
+            <path d="m91 33 9 18 20 3-14 14 3 21-18-10-18 10" fill="#fffaf0"/>
+          </svg>
+          <h3>證據偵探</h3>
+          <p class="badge-note" id="badgeText">等待你的科學判斷。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="panel teacher-note" aria-label="課堂任務延伸">
+      <div class="panel-head">
+        <div class="station">＋</div>
+        <div>
+          <h2>帶回真實生活的探究工具</h2>
+          <p>遇到健康食品、環境新聞或神奇植物祕方時，也能使用這三把小工具。</p>
+        </div>
+      </div>
+      <div class="toolbox">
+        <div class="tool"><b>停一下</b><br>這是感覺、傳言，還是有測量的證據？</div>
+        <div class="tool"><b>問清楚</b><br>比較了什麼？樣本夠嗎？其他條件相同嗎？</div>
+        <div class="tool"><b>願意修正</b><br>新資料出現時，改變想法是科學的勇氣。</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>閱讀線索：</strong>本教材以《反智》（David Robert Grimes，天下文化）書介提出的「理性需要鍛鍊」與批判思考方向，轉化為自然課的公平實驗活動。情境數據為教學示例，不代表真實商品測試。
+    <br>書籍介紹來源：<a href="https://bookzone.cwgv.com.tw/book/BCS195" target="_blank" rel="noopener">天下文化《反智》</a>
+  </footer>
+
+  <script>
+    (() => {
+      const state = { thought: false, lab: false, data: false, sorted: new Set(), sortDone: false, exit: false };
+      const fill = document.getElementById("progressFill");
+      const text = document.getElementById("progressText");
+      const updateProgress = () => {
+        const steps = [state.thought, state.lab, state.data, state.sortDone, state.exit].filter(Boolean).length;
+        fill.style.width = `${Math.max(8, steps * 20)}%`;
+        text.textContent = `${steps}/5`;
+      };
+
+      const thoughtMessages = {
+        guess: "這是一次觀察，值得記下來，但一盆植物還可能受到陽光、種子或澆水量影響。",
+        emotion: "期待和漂亮包裝會影響直覺；感覺可以變成問題，還不能當答案。",
+        evidence: "找到了！先安排公平比較，再量高度，才能讓證據說話。"
+      };
+      document.getElementById("thoughtCards").addEventListener("click", (event) => {
+        const button = event.target.closest(".thought");
+        if (!button) return;
+        document.querySelectorAll(".thought").forEach(card => card.classList.remove("selected"));
+        button.classList.add("selected");
+        const correct = button.dataset.kind === "evidence";
+        const box = document.getElementById("thoughtFeedback");
+        box.textContent = thoughtMessages[button.dataset.kind];
+        box.classList.toggle("good", correct);
+        if (correct) state.thought = true;
+        updateProgress();
+      });
+
+      const range = document.getElementById("sampleRange");
+      range.addEventListener("input", () => {
+        document.getElementById("sampleValue").textContent = range.value;
+      });
+      const plantSvg = (height, blue) => `
+        <svg viewBox="0 0 52 150" style="--height:${height}px" aria-hidden="true">
+          <path d="M26 123V42" stroke="#237455" stroke-width="5" stroke-linecap="round"/>
+          <path d="M26 73C2 71 3 51 3 51c22-3 26 10 23 22Z" fill="#41a36c"/>
+          <path d="M26 55c3-25 25-26 25-26 2 24-12 28-25 26Z" fill="#58b874"/>
+          <path d="M8 122h36l-5 27H13Z" fill="${blue ? "#61aee0" : "#df9169"}"/>
+        </svg>`;
+      const renderPlants = (count, fair) => {
+        const base = [118, 124, 120, 126, 119, 123];
+        const blue = fair ? [117, 123, 121, 119, 124, 120] : [137, 104, 128, 112, 139, 105];
+        let html = "";
+        for (let i = 0; i < count; i++) html += `<div class="plant">${plantSvg(base[i], false)}</div>`;
+        for (let i = 0; i < count; i++) html += `<div class="plant">${plantSvg(blue[i], true)}</div>`;
+        document.getElementById("plants").innerHTML = html;
+      };
+      renderPlants(3, false);
+      document.getElementById("labForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const count = Number(range.value);
+        const allChecked = ["sameLight", "sameSeed", "measure"].every(id => document.getElementById(id).checked);
+        const fair = allChecked && count >= 3;
+        renderPlants(count, fair);
+        const strength = (allChecked ? 55 : 22) + (count >= 3 ? 35 : 0);
+        document.getElementById("strengthFill").style.width = `${strength}%`;
+        document.getElementById("strengthText").textContent = fair ? "很可靠" : (allChecked ? "樣本太少" : "需改善");
+        const feedback = document.getElementById("labFeedback");
+        if (fair) {
+          feedback.textContent = "好設計！兩組只有飲用液不同，而且多盆、固定時間測量；接著可以讀資料了。";
+          feedback.classList.add("good");
+          state.lab = true;
+        } else if (!allChecked) {
+          feedback.textContent = "還有條件沒有控制相同。若光照或種子不同，就不能確定差異來自藍色飲料。";
+          feedback.classList.remove("good");
+        } else {
+          feedback.textContent = "只比較一盆很容易碰到特殊個體。把每組數量提高到至少 3 盆吧。";
+          feedback.classList.remove("good");
+        }
+        updateProgress();
+      });
+
+      document.getElementById("conclusions").addEventListener("click", (event) => {
+        const chosen = event.target.closest(".answer");
+        if (!chosen) return;
+        document.querySelectorAll(".answer").forEach(item => item.classList.remove("correct", "wrong"));
+        const correct = chosen.dataset.answer === "correct";
+        chosen.classList.add(correct ? "correct" : "wrong");
+        const feedback = document.getElementById("dataFeedback");
+        feedback.classList.toggle("good", correct);
+        feedback.textContent = correct
+          ? "精準！資料沒有支持神奇效果。科學結論可以保留再次測試的空間。"
+          : "再看看長條圖：結論需要跟這次量到的結果相符，也不能用一次實驗宣布永遠如此。";
+        if (correct) state.data = true;
+        updateProgress();
+      });
+
+      document.getElementById("sortGrid").addEventListener("click", (event) => {
+        const button = event.target.closest("button");
+        if (!button) return;
+        const card = button.closest(".sort-card");
+        const chosen = button.textContent;
+        const correct = chosen === card.dataset.right;
+        card.classList.remove("yes", "no");
+        card.classList.add(correct ? "yes" : "no");
+        if (correct) state.sorted.add(card.dataset.right); else state.sorted.delete(card.dataset.right);
+        const done = state.sorted.size === 3;
+        state.sortDone = done;
+        const box = document.getElementById("sortFeedback");
+        box.classList.toggle("good", done);
+        box.textContent = done
+          ? "分類完成！感覺會帶來問題，公平測量產生證據，證據幫助我們做結論。"
+          : (correct ? "放對了！繼續整理另外的卡片。" : "想一想：它是在表達喜好、報告測量結果，還是提出能研究的新問題？");
+        updateProgress();
+      });
+
+      document.getElementById("exitQuiz").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const selected = document.querySelector('input[name="exit"]:checked');
+        const feedback = document.getElementById("exitFeedback");
+        if (!selected) {
+          feedback.textContent = "請先選出你會採取的第一步。";
+          return;
+        }
+        if (selected.value === "b") {
+          feedback.textContent = "通過！不盲信，也不武斷否定；先問方法與資料，這就是科學思考。";
+          feedback.classList.add("good");
+          state.exit = true;
+          const badge = document.getElementById("badge");
+          badge.classList.remove("locked");
+          document.getElementById("badgeText").textContent = "你願意讓證據帶領結論。";
+        } else {
+          feedback.textContent = "消息可能是真的，也可能不完整。最好的開始是先查看測試方法與公平資料。";
+          feedback.classList.remove("good");
+        }
+        updateProgress();
+      });
+
+      document.getElementById("projectorBtn").addEventListener("click", (event) => {
+        const on = document.body.classList.toggle("projector");
+        event.currentTarget.setAttribute("aria-pressed", String(on));
+        event.currentTarget.textContent = on ? "恢復一般版" : "投影大字版";
+      });
+    })();
+  </script>
+</body>
+</html>
